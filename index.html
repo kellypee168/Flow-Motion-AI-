@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10">
+<title>FLOW MOTION AI</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="login" class="login-wrap hidden">
+ <div class="login-card"><div class="mark">FM<span>✦</span></div><div class="kicker">PRIVATE AI FILM STUDIO</div><h1>Welcome back.</h1><p>Your personal creative studio is locked.</p>
+ <form id="loginForm"><label>Studio password</label><input id="password" type="password" placeholder="Enter your password" required><button class="primary wide">Unlock studio <span>↗</span></button><div id="loginError" class="error"></div></form>
+ </div>
+</div>
+<div id="app" class="app hidden">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-icon">FM<span>✦</span></div><div><b>FLOW MOTION</b><small>AI FILM STUDIO</small></div></div>
+  <button class="nav active" data-tab="create"><span>✧</span> Create video</button>
+  <button class="nav" data-tab="library"><span>▤</span> My creations</button>
+  <button class="nav" data-tab="settings"><span>⚙</span> Studio settings</button>
+  <div class="side-bottom"><div class="private"><i></i><div><b>Private workspace</b><small>Only you have access</small></div></div><button id="logout" class="logout">↪ Sign out</button></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div class="crumb">WORKSPACE <span>/</span> <b id="pageName">CREATE VIDEO</b></div><div class="top-right"><span class="status-dot" id="engineDot"></span><span id="engineStatus">Checking engine…</span><div class="avatar">FM</div></div></header>
+  <section id="createPage" class="page">
+   <div class="intro"><div><div class="kicker">YOUR IMAGINATION, IN MOTION</div><h1>Make something<br><em>unforgettable.</em></h1><p>Describe a scene. Direct the camera. Let your local AI engine bring it to life.</p></div><div class="intro-orb"><div class="orb-core">✦</div></div></div>
+   <div class="workspace-grid">
+    <div class="composer panel">
+     <div class="panel-title"><div><span class="step">01</span><b>Describe your video</b></div><span class="subtle">TEXT TO VIDEO</span></div>
+     <label for="prompt">YOUR CREATIVE PROMPT</label>
+     <textarea id="prompt" rows="6" placeholder="A cinematic wide shot of a lone astronaut walking across a vast desert of red sand at golden hour, wind lifting fine dust, distant mountains, dramatic natural lighting, realistic film grain…"></textarea>
+     <div class="prompt-hint"><span>✦ Be descriptive: subject, action, environment, lighting and camera movement.</span><button id="examplePrompt" class="text-btn">Use example prompt ↗</button></div>
+     <label for="negative">NEGATIVE PROMPT <small>OPTIONAL</small></label>
+     <textarea id="negative" class="negative" rows="2" placeholder="Blurry, low quality, distorted hands, flicker, text, watermark…"></textarea>
+     <div class="divider"></div>
+     <div class="panel-title"><div><span class="step">02</span><b>Direct your scene</b></div><span class="subtle">OUTPUT SETTINGS</span></div>
+     <div class="setting-grid">
+      <div class="setting"><label>RESOLUTION</label><select id="resolution"><option value="1280x720" selected>720p · HD</option><option value="1024x576">576p · Wide</option><option value="854x480">480p · Standard</option></select></div>
+      <div class="setting"><label>ASPECT RATIO</label><select id="aspect"><option value="16:9">16:9 · Landscape</option><option value="9:16">9:16 · Portrait</option><option value="1:1">1:1 · Square</option></select></div>
+      <div class="setting"><label>DURATION</label><select id="duration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></div>
+      <div class="setting"><label>FRAME RATE</label><select id="fps"><option value="16">16 FPS</option><option value="24">24 FPS</option><option value="30">30 FPS</option></select></div>
+     </div>
+     <div class="divider"></div>
+     <div class="panel-title"><div><span class="step">03</span><b>Choose a camera direction</b></div><span class="subtle">ADD TO PROMPT</span></div>
+     <div class="camera-presets">
+      <button class="preset" data-prompt=" slow cinematic dolly-in camera movement"><span>↗</span><b>Dolly in</b></button>
+      <button class="preset" data-prompt=" smooth 360-degree orbit camera movement"><span>⟳</span><b>Orbit</b></button>
+      <button class="preset" data-prompt=" dramatic aerial drone shot, sweeping camera movement"><span>⌁</span><b>Drone</b></button>
+      <button class="preset" data-prompt=" smooth tracking shot following the subject"><span>⇢</span><b>Tracking</b></button>
+      <button class="preset" data-prompt=" slow cinematic zoom-out"><span>⊖</span><b>Zoom out</b></button>
+      <button class="preset" data-prompt=" locked-off tripod shot, stable composition"><span>▣</span><b>Static</b></button>
+     </div>
+     <button id="generate" class="generate"><span>✦</span> Generate video <b>↗</b></button>
+     <div class="credit-note"><span>∞</span> No in-app credit counter · Limited by your hardware resources</div>
+    </div>
+    <div class="preview-column">
+     <div class="preview panel"><div class="preview-top"><b>PREVIEW CANVAS</b><span>720P TARGET</span></div><div class="preview-stage" id="previewStage"><div class="preview-placeholder"><div class="play-mark">▶</div><b>Your next scene starts here</b><span>Generated videos will appear in this canvas.</span></div><video id="videoPreview" controls playsinline class="hidden"></video></div><div class="preview-footer"><span id="previewMeta">No video generated yet</span><span>FLOW MOTION AI</span></div></div>
+     <div class="queue panel"><div class="queue-head"><b>GENERATION STATUS</b><span id="queueCount">0 JOBS</span></div><div id="activeJob" class="empty-state">Your generation queue is clear.</div></div>
+     <div class="tip"><span>✦</span><div><b>Director's tip</b><p>Give your subject one clear action. Add camera movement and lighting details for a more cinematic result.</p></div></div>
+    </div>
+   </div>
+  </section>
+  <section id="libraryPage" class="page hidden">
+   <div class="page-heading"><div class="kicker">YOUR PRIVATE COLLECTION</div><h1>My <em>creations.</em></h1><p>Every finished video, ready to preview and download.</p></div><div id="libraryGrid" class="library-grid"></div>
+  </section>
+  <section id="settingsPage" class="page hidden">
+   <div class="page-heading"><div class="kicker">CONFIGURE YOUR WORKSPACE</div><h1>Studio <em>settings.</em></h1><p>Connect your local generation engine and configure the workflow.</p></div>
+   <div class="settings-card panel"><div class="connection-row"><div><div class="kicker">LOCAL INFERENCE SERVER</div><h2>ComfyUI connection</h2><p>FLOW MOTION sends generation jobs to your own ComfyUI server. Your prompts and generated files stay on your server.</p></div><span id="settingsConnection" class="connection-pill">Checking…</span></div>
+    <div class="workflow-upload"><div class="upload-icon">⇧</div><div><b>Upload your ComfyUI API workflow</b><p>Use a workflow exported from ComfyUI in API format. Add placeholders to the workflow values you want the app to control.</p></div><input type="file" id="workflowFile" accept=".json,application/json"><button id="uploadWorkflow" class="secondary">Choose workflow JSON</button></div>
+    <div class="placeholder-list"><b>Supported workflow placeholders</b><code>{{PROMPT}}</code><code>{{NEGATIVE_PROMPT}}</code><code>{{WIDTH}}</code><code>{{HEIGHT}}</code><code>{{FRAMES}}</code><code>{{FPS}}</code><code>{{DURATION}}</code></div>
+    <div id="workflowStatus" class="hint-box">No workflow uploaded yet. Upload an API-format workflow before generating.</div>
+   </div>
+   <div class="settings-card panel"><div class="kicker">HOW TO CONNECT</div><h2>Set up your self-hosted engine</h2><ol class="setup-list"><li>Install ComfyUI on a computer or GPU server with a compatible NVIDIA GPU.</li><li>Install a video-generation model and its required custom nodes (for example, a compatible Wan video workflow).</li><li>In ComfyUI, build and test a video workflow. Use the prompt, negative prompt, width, height, frame count and FPS fields in the appropriate nodes.</li><li>Export the workflow using ComfyUI's API-format workflow export, then add the placeholders listed above to the matching values in the JSON.</li><li>Start ComfyUI, set <code>COMFY_URL</code> in the FLOW MOTION environment, then upload the workflow JSON here.</li></ol>
+    <div class="warning"><b>720p hardware note</b><p>720p self-hosted video generation is demanding. The model and workflow determine VRAM requirements. A high-memory GPU or optimized/quantized workflow may be needed. This website does not include model weights or GPU hosting.</p></div>
+   </div>
+  </section>
+ </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
