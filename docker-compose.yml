@@ -1,0 +1,15 @@
+services:
+  flow-motion:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      FLOW_PASSWORD: ${FLOW_PASSWORD:-change-this-password}
+      SESSION_SECRET: ${SESSION_SECRET:-change-this-session-secret}
+      COMFY_URL: ${COMFY_URL:-http://host.docker.internal:8188}
+      COOKIE_HTTPS_ONLY: ${COOKIE_HTTPS_ONLY:-0}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
